@@ -2,14 +2,54 @@
 
 Files: `common.py` (helpers), `worker.py` (System 2), `main.py` (System 1 + comparison).
 Python 3.7+, no extra packages.
+# Distributed Matrix Multiplication Using Python
 
-## Setup
-1. Put all 3 files in the same folder on both machines. Connect both to the same Wi-Fi/LAN.
-2. On System 2, find its IP: `ipconfig` (Windows) or `ip a` / `ifconfig` (Linux/macOS), e.g. 192.168.1.15.
-3. Allow port 5000 through System 2's firewall (Windows: allow Python when prompted).
-4. On System 2: `python worker.py` (or `python worker.py 5000`)
-5. On System 1: `python main.py 192.168.1.15` (or `python main.py 192.168.1.15 5000`)
+## About the Project
+This project demonstrates distributed computing using Python. It performs matrix multiplication by dividing the workload between multiple computers connected through a network.
 
-Two workers instead: `python main.py 192.168.1.15:5000 192.168.1.16:5000`
+The coordinator distributes matrix rows to worker systems, receives the calculated results, and combines them to generate the final output.
 
-Test on one PC: run `python worker.py` in one terminal and `python main.py 127.0.0.1` in another.
+## Technologies Used
+- Python
+- Socket Programming (TCP)
+- Multithreading
+- JSON
+
+## Project Structure
+```text
+Distributed-Matrix-Multiplication/
+│
+├── main.py
+├── worker.py
+├── common.py
+└── README.md
+```
+
+## How to Run
+
+### 1. Start the Worker (System 2)
+```bash
+python worker.py
+```
+
+### 2. Run the Coordinator (System 1)
+```bash
+python main.py <worker_ip>
+```
+
+
+## Working Process
+1. Generate two matrices (A and B).
+2. Perform normal matrix multiplication on the coordinator.
+3. Divide Matrix A into two halves.
+4. Send matrix data to remote worker systems.
+5. Workers perform their assigned calculations.
+6. Receive and combine the partial results.
+7. Compare single-system and distributed execution times.
+
+## Features
+- Distributed matrix multiplication.
+- Communication between multiple computers.
+- TCP socket-based data transfer.
+- Multithreaded execution.
+- Single-system vs distributed performance comparison.
